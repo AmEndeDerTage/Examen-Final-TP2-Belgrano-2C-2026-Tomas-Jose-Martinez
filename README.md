@@ -123,6 +123,10 @@ cambiar la persistencia o el envío de mails tocando solo su factory (`dao/daoFa
 error de cada endpoint. Se corren en orden con el servidor recién arrancado; el título de cada uno dice el status
 y el `code` que se esperan.
 
+Para correrlos conviene levantar el servidor con `npm start`. `npm run dev` reinicia el servidor cada vez que
+detecta un cambio en un archivo, y como los datos viven en memoria, cada reinicio los vuelve al estado inicial
+y corta la secuencia.
+
 ## Limitaciones conocidas
 
 - La persistencia es en memoria: los datos se pierden al reiniciar el servidor.

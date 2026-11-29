@@ -1,5 +1,6 @@
-### Pruebas manuales (extensión REST Client de VS Code). Servidor: npm run dev
+### Pruebas manuales (extensión REST Client de VS Code). Servidor: npm start
 ### Correrlas EN ORDEN con el servidor recién arrancado: los datos viven en memoria y vuelven a la semilla al reiniciar.
+### Por eso npm start y no npm run dev: en modo dev el servidor se reinicia solo, y un reinicio corta la secuencia.
 ### Cada título termina con lo que se espera: → status y, si es un error, su code.
 ### Los pedidos con "# @name" guardan su respuesta: los siguientes usan el id creado ({{nombre.response.body.$.id}}).
 ### Los mails de las alertas se ven en la consola del servidor ([MAIL] ...).
