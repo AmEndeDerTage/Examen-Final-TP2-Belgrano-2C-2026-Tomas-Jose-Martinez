@@ -15,4 +15,7 @@ try {
 // Puerto en el que escucha el servidor
 const PORT = Number(process.env.PORT) || 8000;
 
-export { PORT };
+// A quién se le «manda el mail» de cada alerta
+const MAIL_DESTINATARIO = process.env.MAIL_DESTINATARIO || "alertas@example.com";
+
+export { PORT, MAIL_DESTINATARIO };
