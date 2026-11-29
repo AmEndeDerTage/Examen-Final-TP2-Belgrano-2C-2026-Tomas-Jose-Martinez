@@ -1,4 +1,5 @@
 import productosMemoryDao from "./productos/ProductosMemoryDao.js";
+import alertasMemoryDao from "./alertas/AlertasMemoryDao.js";
 
 /**
  * Factory de DAOs: el único lugar que sabe qué implementación de persistencia se usa.
@@ -6,5 +7,6 @@ import productosMemoryDao from "./productos/ProductosMemoryDao.js";
  * mismos métodos y elegirlo acá: los casos de uso reciben «un DAO» y no se enteran del cambio.
  */
 const getProductosDao = () => productosMemoryDao;
+const getAlertasDao = () => alertasMemoryDao;
 
-export { getProductosDao };
+export { getProductosDao, getAlertasDao };
