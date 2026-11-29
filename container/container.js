@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { STOCK_MINIMO } from "../config/config.js";
 import { getProductosDao, getAlertasDao } from "../dao/daoFactory.js";
 import { getNotifier } from "../notifications/notifierFactory.js";
 import createClock from "../utils/clock.js";
@@ -23,9 +24,15 @@ function buildContainer() {
   const notifier = getNotifier();
   const clock = createClock();
 
-  // 2. Casos de uso con sus dependencias inyectadas
+  // 2. Casos de uso con sus dependencias inyectadas.
+  //    Alertas va primero: Productos recibe su caso de uso registrarAlerta, y así no conoce el DAO de alertas
+  //    ni el servicio de mails. El umbral de la regla de stock también llega inyectado, desde la configuración.
   const alertaUseCases = makeAlertaUseCases({ alertasDao, notifier, clock });
-  const productoUseCases = makeProductoUseCases({ productosDao });
+  const productoUseCases = makeProductoUseCases({
+    productosDao,
+    registrarAlerta: alertaUseCases.registrarAlerta,
+    stockMinimo: STOCK_MINIMO,
+  });
 
   // 3. Controladores con los casos de uso inyectados
   const productosController = new ProductosController(productoUseCases);
