@@ -1,0 +1,20 @@
+# Dependencias: se reinstalan con npm install
+node_modules/
+
+# Variables de entorno locales (el ejemplo versionado es .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Reportes de cobertura de tests
+coverage/
+
+# Archivos del editor y del sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

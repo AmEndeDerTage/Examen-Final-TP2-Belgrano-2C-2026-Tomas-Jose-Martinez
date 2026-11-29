@@ -1,0 +1,27 @@
+{
+  "name": "examen-final-tp2",
+  "version": "1.0.0",
+  "description": "API REST en capas con persistencia en memoria — Examen Final de Taller de Programación 2 (ORT Argentina, Belgrano, 2C 2026)",
+  "main": "index.js",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "zod",
+    "dao",
+    "layers"
+  ],
+  "author": "Tomas Jose Martinez",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  }
+}
